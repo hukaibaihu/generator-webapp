@@ -4,25 +4,35 @@ const assert = require('yeoman-assert');
 
 describe('Bootstrap feature', () => {
   describe('on', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
-        .withPrompts({ features: ['includeBootstrap'] })
+        .withPrompts({
+          features: ['includeBootstrap'],
+          includeJQuery: false
+        })
         .on('end', done);
     });
 
-    it('should add jQuery and Popper.js as dependencies', () => {
-      assert.fileContent('package.json', '"jquery": "');
-      assert.fileContent('package.json', '"popper.js": "');
+    it('should add Bootstrap 5 as a dependency', () => {
+      assert.fileContent('package.json', '"bootstrap": "^5.');
     });
 
-    it('should enable jQuery environment in ESLint', () => {
-      assert.fileContent('package.json', '"jquery": true');
+    it('should not require jQuery or Popper.js', () => {
+      assert.noFileContent('package.json', '"jquery": "');
+      assert.noFileContent('package.json', '"popper.js": "');
+    });
+
+    it('should use the Bootstrap bundle script', () => {
+      assert.fileContent(
+        'app/index.html',
+        '/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js'
+      );
     });
   });
 
   describe('off', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({
@@ -32,19 +42,20 @@ describe('Bootstrap feature', () => {
         .on('end', done);
     });
 
-    it('should not contain jQuery or Popper.js', () => {
+    it('should not contain Bootstrap, jQuery or Popper.js', () => {
+      assert.noFileContent('package.json', '"bootstrap": "');
       assert.noFileContent('package.json', '"jquery": "');
       assert.noFileContent('package.json', '"popper.js": "');
     });
   });
 
-  // Bootstrap 4
   describe('with Sass', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({
-          features: ['includeSass', 'includeBootstrap']
+          features: ['includeSass', 'includeBootstrap'],
+          includeJQuery: false
         })
         .on('end', done);
     });
@@ -56,7 +67,7 @@ describe('Bootstrap feature', () => {
     it('should output the correct <script> paths', () => {
       assert.fileContent(
         'app/index.html',
-        '/node_modules/bootstrap/dist/js/bootstrap.min.js'
+        '/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js'
       );
     });
 
@@ -66,13 +77,13 @@ describe('Bootstrap feature', () => {
     });
   });
 
-  // Bootstrap 4
   describe('without Sass', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({
-          features: ['includeBootstrap']
+          features: ['includeBootstrap'],
+          includeJQuery: false
         })
         .on('end', done);
     });
@@ -84,7 +95,7 @@ describe('Bootstrap feature', () => {
     it('should output the correct <script> paths', () => {
       assert.fileContent(
         'app/index.html',
-        '/node_modules/bootstrap/dist/js/bootstrap.min.js'
+        '/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js'
       );
     });
 

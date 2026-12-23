@@ -64,23 +64,13 @@ You can configure browser support for Autoprefixer and @babel/preset-env by modi
 
 ## Linting
 
-We use ESLint for linting JavaScript code. You can define rules in your `package.json` under the `eslintConfig` field. Alternatively, you can add an `.eslintrc` file to your project root, where you can [configure][eslint-config] ESLint using JavaScript, JSON or YAML.
+We use ESLint for linting JavaScript code. You can define rules in the generated `eslint.config.mjs` file.
 
 ### The `no-undef` rule and tests
 
 The ESLint rule [`no-undef`][no-undef] will warn about usage of explicitly undeclared variables and functions. Because our tests use global functions like `describe` and `it` (defined by the testing framework), ESLint will consider those as warnings.
 
-Luckily, the fix is easy—add an `.eslintrc` file to the `test/spec` directory and let ESLint know about your testing framework. For example, if you're using Mocha, add this to `.eslintrc`:
-
-```json
-{
-  "env": {
-    "mocha": true
-  }
-}
-```
-
-Configuration from this `.eslintrc` will merge with your project-wide configuration.
+The generated `eslint.config.mjs` already enables Mocha globals for files in `test/spec`. If you add other test helpers, extend that config.
 
 ## Serve
 
@@ -120,7 +110,7 @@ Upon build these will be concatenated and compressed into a single file `scripts
 
 The file name in the comment block and the first source aren't related, their name being the same is a pure coincidence. The file name in the comment block specifies how the final optimized file will be called, while the sources should map to your source files.
 
-## Debugging `gulpfile.js`
+## Debugging `gulpfile.mjs`
 
 Gulp tasks are not meant to be run directly, but instead through npm scripts. However, sometimes you want to run a tasks in order to debug it. If you don't have Gulp install globally, you can run the local CLI using `npx gulp`, so this is how you would run the `lint` task:
 

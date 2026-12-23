@@ -7,17 +7,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="description" content="">
-    <%_ if (includeBootstrap) { %>
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <%_ } else { -%>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <%_ } -%>
     <title><%= appname %></title>
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <!-- Place favicon.ico in the root directory -->
     <%_ if (includeBootstrap) { -%>
     <!-- build:css styles/vendor.css -->
-    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css" type="text/css" />
+    <link rel="stylesheet" href="/node_modules/bootstrap/dist/css/bootstrap.min.css">
     <!-- endbuild -->
     <%_ } -%>
     <!-- build:css styles/main.css -->
@@ -31,12 +27,13 @@
   </head>
   <body>
     <!--[if IE]>
-      <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+      <p class="browserupgrade">You are using an <strong>outdated</strong> browser. Please <a href="https://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
     <![endif]-->
     <%_ if (includeBootstrap) { -%>
     <div class="container">
-      <div class="header">
-        <ul class="nav nav-pills float-right">
+      <div class="header d-flex flex-wrap justify-content-between align-items-center">
+        <h3 class="text-body-secondary mb-0"><%= appname %></h3>
+        <ul class="nav nav-pills">
           <li class="nav-item">
             <a href="#" class="nav-link active">Home</a>
           </li>
@@ -47,10 +44,9 @@
             <a href="#" class="nav-link">Contact</a>
           </li>
         </ul>
-        <h3 class="text-muted"><%= appname %></h3>
       </div>
 
-      <div class="jumbotron">
+      <div class="p-5 mb-4 bg-body-tertiary rounded-3 text-center jumbotron">
         <h1 class="display-3">'Allo, 'Allo!</h1>
         <p class="lead">Always a pleasure scaffolding your apps.</p>
         <p><a class="btn btn-lg btn-success" href="#">Splendid!</a></p>
@@ -64,6 +60,11 @@
           <%_ if (includeSass) { -%>
           <h4>Sass</h4>
           <p>Sass is the most mature, stable, and powerful professional grade CSS extension language in the world.</p>
+          <%_ } -%>
+
+          <%_ if (includePug) { -%>
+          <h4>Pug</h4>
+          <p>Pug is a high-performance template engine heavily influenced by Haml and implemented with JavaScript for Node.js and browsers.</p>
           <%_ } -%>
 
           <h4>Bootstrap</h4>
@@ -88,6 +89,8 @@
         <li>HTML5 Boilerplate</li>
         <%_ if (includeSass) { -%>
         <li>Sass</li>
+        <%_ } if (includePug) { -%>
+        <li>Pug</li>
         <%_ } if (includeModernizr) { -%>
         <li>Modernizr</li>
         <%_ } if (includeJQuery) { -%>
@@ -108,11 +111,11 @@
     </script>
     <%_ } -%>
     <!-- build:js scripts/vendor.js -->
-    <%_ if (includeJQuery || includeBootstrap) { -%>
-    <script type="text/javascript" src="/node_modules/jquery/dist/jquery.min.js"></script>
+    <%_ if (includeJQuery) { -%>
+    <script src="/node_modules/jquery/dist/jquery.min.js"></script>
     <%_ } -%>
     <%_ if (includeBootstrap) { -%>
-    <script type="text/javascript" src="/node_modules/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="/node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <%_ } -%>
     <!-- endbuild -->
     <!-- build:js scripts/main.js -->

@@ -40,6 +40,11 @@ module.exports = {
           checked: true
         },
         {
+          name: 'Pug',
+          value: 'includePug',
+          checked: false
+        },
+        {
           name: 'Google Analytics',
           value: 'includeAnalytics',
           checked: true
@@ -50,8 +55,7 @@ module.exports = {
       type: 'confirm',
       name: 'includeJQuery',
       message: 'Would you like to include jQuery?',
-      default: true,
-      when: answers => !answers.features.includes('includeBootstrap')
+      default: true
     }
   ],
   dirsToCreate: ['app/images', 'app/fonts'],
@@ -87,8 +91,12 @@ module.exports = {
   ],
   filesToRender: [
     {
-      input: 'gulpfile.js',
-      output: 'gulpfile.js'
+      input: 'gulpfile.mjs',
+      output: 'gulpfile.mjs'
+    },
+    {
+      input: 'eslint.config.mjs',
+      output: 'eslint.config.mjs'
     },
     {
       input: '_package.json',
@@ -97,10 +105,6 @@ module.exports = {
     {
       input: 'main.js',
       output: 'app/scripts/main.js'
-    },
-    {
-      input: 'index.html',
-      output: 'app/index.html'
     }
   ]
 };

@@ -1,54 +1,52 @@
 {
   "private": true,
   "engines": {
-    "node": ">=4"
+    "node": ">=22"
   },
   "dependencies": {
     <%_ if (includeBootstrap) { -%>
-    "bootstrap": "^4.3.1",
-    <%_ } if (includeBootstrap || includeJQuery) { -%>
-    "jquery": "^3.4.1"<% if (includeBootstrap || includeModernizr) { %>,<% } %>
+    "bootstrap": "^5.3.9"<% if (includeJQuery || includeModernizr) { %>,<% } %>
+    <%_ } if (includeJQuery) { -%>
+    "jquery": "^3.7.1"<% if (includeModernizr) { %>,<% } %>
     <%_ } if (includeModernizr) { -%>
-    "modernizr": "^3.7.1"<% if (includeBootstrap) { %>,<% } %>
-    <%_ } if (includeBootstrap) { -%>
-    "popper.js": "^1.15.0"
+    "modernizr": "^3.13.1"
     <%_ } -%>
   },
   "devDependencies": {
-    "@babel/core": "^7.4.5",
-    "@babel/preset-env": "^7.4.5",
-    "autoprefixer": "^9.5.1",
-    "browser-sync": "^2.26.5",
-    "cross-env": "^5.2.0",
-    "cssnano": "^4.1.10",
-    "del": "^4.1.1",
-    "gulp": "^4.0.2",
-    "gulp-babel": "^8.0.0",
-    "gulp-cli": "^2.2.0",
-    "gulp-eslint": "^5.0.0",
-    <%_ if (includeSass) { -%>
-    "gulp-filter": "^6.0.0",
-    <%_ } -%>
+    "@babel/core": "^8.1.9",
+    "@babel/preset-env": "^8.1.5",
+    "@eslint/js": "^10.0.1",
+    "autoprefixer": "^10.7.1",
+    "browser-sync": "^3.0.4",
+    "cross-env": "^10.1.0",
+    "cssnano": "^7.1.9",
+    "del": "^8.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1",
+    "gulp": "^5.0.1",
+    "gulp-babel": "^8.1.0",
+    "gulp-cli": "^3.1.0",
+    "gulp-eslint-new": "^3.0.0",
     "gulp-htmlmin": "^5.0.1",
-    "gulp-if": "^2.0.2",
-    "gulp-imagemin": "^6.0.0",
-    "gulp-load-plugins": "^1.6.0",
+    "gulp-if": "^3.0.0",
+    "gulp-imagemin": "^9.2.0",
+    <%_ if (includePug) { -%>
+    "gulp-pug": "^5.0.0",
+    <%_ } -%>
     "gulp-plumber": "^1.2.1",
-    "gulp-postcss": "^8.0.0",
+    "gulp-postcss": "^10.0.0",
     <%_ if (includeSass) { -%>
-    "gulp-sass": "^5.1.0",
+    "gulp-sass": "^6.0.1",
     <%_ } -%>
-    "gulp-size": "^3.0.0",
+    "gulp-size": "^5.0.0",
     "gulp-uglify": "^3.0.2",
-    "gulp-useref": "^3.1.6",
-    <%_ if (includeModernizr) { -%>
-    "mkdirp": "^0.5.1",
+    "gulp-useref": "^5.0.0",
+    "mocha": "^12.0.3",
+    <%_ if (includePug) { -%>
+    "pug": "^3.0.4",
     <%_ } -%>
-    "mocha": "^6.1.4",
-    <%_ if (includeSass) { -%>
-    "sass": "^1.58.3",
-    <%_ } -%>
-    "yargs": "13.2.4"
+    "postcss": "^8.5.6"<% if (includeSass) { %>,
+    "sass": "^2.3.0"<% } %>
   },
   "scripts": {
     "serve:test": "cross-env NODE_ENV=test gulp serve",
@@ -59,25 +57,9 @@
     "tasks": "gulp --tasks"
   },
   "browserslist": [
-    "> 1%",
+    "> 0.5%",
     "last 2 versions",
-    "Firefox ESR"
-  ],
-  "eslintConfig": {
-    "parserOptions": {
-      "sourceType": "module"
-    },
-    "env": {
-      "es6": true,
-      "node": true,
-      "browser": true<% if (includeJQuery || includeBootstrap) { %>,
-      "jquery": true<% } %>
-    },
-    "rules": {
-      "quotes": [
-        2,
-        "single"
-      ]
-    }
-  }
+    "Firefox ESR",
+    "not dead"
+  ]
 }

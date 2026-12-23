@@ -2,7 +2,7 @@
 
 ## Add templating engine X?
 
-There are a **lot** of templating languages: Pug, Swig, pure.js, Nunjucks, Underscore, Mustache etc. We don't believe there is a single right choice, it depends on the situation and desired complexity, so we chose not to have a built-in templating solution. However, we have [recipes](recipes) for implementing some of them, so you can use them as references.
+Pug is available as a built-in option when scaffolding. There are also a **lot** of other templating languages: Swig, pure.js, Nunjucks, Underscore, Mustache etc. We have [recipes](recipes) for implementing some of them, so you can use them as references.
 
 ## Organize paths into variables?
 

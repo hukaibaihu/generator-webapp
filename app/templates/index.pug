@@ -1,0 +1,46 @@
+extends layouts/default
+
+block content
+  <%_ if (includeBootstrap) { -%>
+  .p-5.mb-4.bg-body-tertiary.rounded-3.text-center.jumbotron
+    h1.display-3 'Allo, 'Allo!
+    p.lead Always a pleasure scaffolding your apps.
+    p: a.btn.btn-lg.btn-success(href='#') Splendid!
+
+  .row.marketing
+    .col-lg-6
+      h4 HTML5 Boilerplate
+      p HTML5 Boilerplate is a professional front-end template for building fast, robust, and adaptable web apps or sites.
+
+      <%_ if (includeSass) { -%>
+      h4 Sass
+      p Sass is the most mature, stable, and powerful professional grade CSS extension language in the world.
+
+      <%_ } -%>
+      h4 Pug
+      p Pug is a high-performance template engine heavily influenced by Haml and implemented with JavaScript for Node.js and browsers.
+
+      h4 Bootstrap
+      p Sleek, intuitive, and powerful mobile first front-end framework for faster and easier web development.
+
+      <%_ if (includeModernizr) { -%>
+      h4 Modernizr
+      p Modernizr is an open-source JavaScript library that helps you build the next generation of HTML5 and CSS3-powered websites.
+      <%_ } -%>
+  <%_ } else { -%>
+  .hero-unit
+    h1 'Allo, 'Allo!
+    p You now have
+    ul
+      li HTML5 Boilerplate
+      <%_ if (includeSass) { -%>
+      li Sass
+      <%_ } -%>
+      li Pug
+      <%_ if (includeModernizr) { -%>
+      li Modernizr
+      <%_ } -%>
+      <%_ if (includeJQuery) { -%>
+      li jQuery
+      <%_ } -%>
+  <%_ } -%>

@@ -5,7 +5,7 @@ const babel = require('@babel/core');
 const fs = require('fs');
 
 describe('general', () => {
-  before(done => {
+  before((done) => {
     helpers
       .run(path.join(__dirname, '../app'))
       .withPrompts({ features: [] })
@@ -21,7 +21,8 @@ describe('general', () => {
   it('creates expected files', () => {
     assert.file([
       'package.json',
-      'gulpfile.js',
+      'gulpfile.mjs',
+      'eslint.config.mjs',
       '.babelrc',
       '.editorconfig',
       '.gitignore',
@@ -47,9 +48,13 @@ describe('general', () => {
     assert.fileContent('package.json', '"tasks"');
   });
 
+  it('uses gulp 5 in the generated package', () => {
+    assert.fileContent('package.json', '"gulp": "^5.');
+  });
+
   it('produces a valid gulpfile', () => {
-    const filePath = path.resolve('gulpfile.js');
+    const filePath = path.resolve('gulpfile.mjs');
     const fileContent = fs.readFileSync(filePath, 'utf8');
-    babel.parse(fileContent);
+    babel.parse(fileContent, { sourceType: 'module' });
   });
 });

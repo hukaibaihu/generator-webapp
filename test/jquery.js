@@ -4,7 +4,7 @@ const assert = require('yeoman-assert');
 
 describe('jQuery feature', () => {
   describe('on', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({
@@ -19,12 +19,12 @@ describe('jQuery feature', () => {
     });
 
     it('should enable jQuery environment in ESLint', () => {
-      assert.fileContent('package.json', '"jquery": true');
+      assert.fileContent('eslint.config.mjs', 'globals.jquery');
     });
   });
 
   describe('off', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({

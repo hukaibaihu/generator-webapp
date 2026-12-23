@@ -1,24 +1,21 @@
-# Web app generator [![Build Status](https://secure.travis-ci.org/yeoman/generator-webapp.svg?branch=master)](http://travis-ci.org/yeoman/generator-webapp) [![Gitter](https://img.shields.io/badge/Gitter-Join_the_Yeoman_chat_%E2%86%92-00d06f.svg)](https://gitter.im/yeoman/yeoman)
+# Web app generator
 
 > [Yeoman](http://yeoman.io) generator that scaffolds out a front-end web app using [gulp](http://gulpjs.com/) for the build process
 
+这是基于 [yeoman/generator-webapp](https://github.com/yeoman/generator-webapp) 的维护分支，升级了 gulp 工具链、Bootstrap 5，并内置 Pug 支持。
+
 ![](screenshot.png)
-
----
-
-🚧 There is a pre-release version of this generator, you can install it by running `npm install --global generator-webapp@next`. Help us make it stable by reporting bugs! 🚧
-
----
-
 
 ## Features
 
-Please see our [gulpfile](app/templates/gulpfile.js) for up to date information on what we support.
+Please see our [gulpfile](app/templates/gulpfile.mjs) for up to date information on what we support.
 
-* enable [ES2015 features](https://babeljs.io/docs/learn-es2015/) using [Babel](https://babeljs.io)
+* enable modern JavaScript features using [Babel](https://babeljs.io)
 * CSS Autoprefixing
 * Built-in preview server with BrowserSync
-* Automagically compile Sass with [libsass](http://libsass.org)
+* Automagically compile Sass with Dart Sass
+* Optional [Pug](https://pugjs.org) templates
+* [Bootstrap 5](https://getbootstrap.com)
 * Automagically lint your scripts
 * Map compiled CSS to source stylesheets with source maps
 * Awesome image optimization
@@ -26,17 +23,10 @@ Please see our [gulpfile](app/templates/gulpfile.js) for up to date information 
 *For more information on what this generator can do for you, take a look at the [gulp plugins](app/templates/_package.json) used in our `package.json`.*
 
 
-## libsass
-
-Keep in mind that libsass is feature-wise not fully compatible with Ruby Sass. Check out [this](http://sass-compatibility.github.io) curated list of incompatibilities to find out which features are missing.
-
-If your favorite feature is missing and you really need Ruby Sass, you can always switch to [gulp-ruby-sass](https://github.com/sindresorhus/gulp-ruby-sass) and update the `styles` task in gulpfile accordingly.
-
-
 ## Getting Started
 
-- Install: `npm install --global yo gulp-cli generator-webapp`
-- Run `yo webapp` to scaffold your webapp
+- Install: `npm install --global yo gulp-cli @ste7en/generator-webapp`
+- Run `yo @ste7en/webapp` to scaffold your webapp
 - Run `npm start` to preview and watch for changes
 - Run `npm start -- --port=8080` to preview and watch for changes in port `8080`
 - Run `npm install --save <package>` to install dependencies, frontend included

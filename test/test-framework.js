@@ -4,7 +4,7 @@ const assert = require('yeoman-assert');
 
 describe('test framework', () => {
   describe('mocha', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withOptions({ 'test-framework': 'mocha' })
@@ -18,7 +18,7 @@ describe('test framework', () => {
   });
 
   describe('jasmine', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withOptions({ 'test-framework': 'jasmine' })

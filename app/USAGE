@@ -3,15 +3,16 @@ Description:
 
 Options:
     Sass: Include Sass
-    Bootstrap: Include Bootstrap or Bootstrap Sass if Sass is included
+    Bootstrap: Include Bootstrap 5
     Modernizr: Include Modernizr
-    Babel: Use ES2015 features by using Babel
+    Pug: Include Pug templates
+    Babel: Use modern JavaScript features by using Babel
 
 Example:
     yo webapp
 
     This will create:
-        gulpfile.js: Configuration for the task runner.
+        gulpfile.mjs: Configuration for the task runner.
         package.json: Development packages installed by npm.
 
         app/: Your application files.

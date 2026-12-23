@@ -4,7 +4,7 @@ const assert = require('yeoman-assert');
 
 describe('Google Analytics feature', () => {
   describe('on', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({ features: ['includeAnalytics'] })
@@ -20,7 +20,7 @@ describe('Google Analytics feature', () => {
   });
 
   describe('off', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({

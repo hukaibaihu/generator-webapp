@@ -1,17 +1,17 @@
 {
-  "name": "generator-webapp",
-  "version": "4.0.0-9",
+  "name": "@ste7en/generator-webapp",
+  "version": "5.0.0",
   "description": "Scaffold out a front-end web app",
   "license": "BSD-2-Clause",
-  "repository": "yeoman/generator-webapp",
+  "repository": "hukaibaihu/generator-webapp",
   "author": "The Yeoman Team",
   "main": "app/index.js",
   "engines": {
-    "node": ">=6"
+    "node": ">=18"
   },
   "scripts": {
     "lint": "eslint .",
-    "test": "mocha --reporter spec --timeout 3000"
+    "test": "mocha --reporter spec --timeout 10000"
   },
   "files": [
     "app"
@@ -24,45 +24,31 @@
     "h5bp",
     "modernizr",
     "jquery",
-    "gulp"
+    "gulp",
+    "bootstrap",
+    "pug"
   ],
   "dependencies": {
-    "command-exists": "^1.2.8",
+    "command-exists": "^1.2.10",
     "generator-jasmine": "^2.0.1",
     "generator-mocha": "^2.0.4",
-    "mkdirp": "^0.5.1",
-    "yeoman-generator": "^4.0.1",
+    "yeoman-generator": "^4.13.0",
     "yosay": "^2.0.2"
   },
   "devDependencies": {
-    "@babel/core": "^7.4.5",
-    "eslint": "^5.16.0",
-    "eslint-config-prettier": "^4.3.0",
-    "eslint-plugin-prettier": "^3.1.0",
-    "husky": "^2.3.0",
-    "lint-staged": "^8.1.7",
-    "mocha": "^6.1.4",
-    "prettier": "^1.17.1",
+    "@babel/core": "^7.26.10",
+    "eslint": "^8.57.1",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "mocha": "^11.7.5",
+    "prettier": "^3.4.2",
     "yeoman-assert": "^3.1.1",
-    "yeoman-test": "^2.0.0"
+    "yeoman-test": "^6.3.0"
   },
   "prettier": {
     "semi": true,
     "singleQuote": true,
     "trailingComma": "none",
     "endOfLine": "auto"
-  },
-  "husky": {
-    "hooks": {
-      "pre-commit": "lint-staged",
-      "pre-push": "yarn lint && yarn test",
-      "pre-publish": "yarn lint && yarn test"
-    }
-  },
-  "lint-staged": {
-    "*.js": [
-      "eslint --fix",
-      "git add"
-    ]
   }
 }

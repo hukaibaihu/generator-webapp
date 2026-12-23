@@ -8,28 +8,17 @@ jobs:
     strategy:
       matrix:
         os: [ubuntu-latest, windows-latest]
-        node: [8, 10, 12]
-        # run only one instance of Windows as a sanity check
-        exclude:
-          -
-            os: windows-latest
-            node: 8
-          -
-            os: windows-latest
-            node: 10
+        node: [20, 22]
     runs-on: ${{ matrix.os }}
     steps:
-      -
-        uses: actions/checkout@v2
-      -
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      -
-        name: Run scripts
+      - name: Run scripts
         run: |
-          yarn
-          yarn lint
-          yarn test --colors
+          npm install
+          npm run lint
+          npm test -- --colors
         env:
           CI: true

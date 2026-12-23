@@ -4,7 +4,7 @@ const assert = require('yeoman-assert');
 
 describe('Sass feature', () => {
   describe('on', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({ features: ['includeSass'] })
@@ -14,7 +14,7 @@ describe('Sass feature', () => {
     it('should add dependencies', () => {
       assert.fileContent('package.json', '"gulp-sass"');
       assert.fileContent('package.json', '"gulp-plumber"');
-      assert.fileContent('package.json', '"gulp-filter"');
+      assert.fileContent('package.json', '"sass"');
     });
 
     it('should create an SCSS file', () => {
@@ -22,12 +22,12 @@ describe('Sass feature', () => {
     });
 
     it('should use Sass in gulpfile', () => {
-      assert.fileContent('gulpfile.js', '.scss');
+      assert.fileContent('gulpfile.mjs', '.scss');
     });
   });
 
   describe('off', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({ features: [] })
@@ -36,7 +36,6 @@ describe('Sass feature', () => {
 
     it("shouldn't add dependencies", () => {
       assert.noFileContent('package.json', '"gulp-sass"');
-      assert.noFileContent('package.json', '"gulp-filter"');
     });
 
     it('should create a CSS file', () => {

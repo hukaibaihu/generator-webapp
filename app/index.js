@@ -2,7 +2,7 @@
 const Generator = require('yeoman-generator');
 const commandExists = require('command-exists').sync;
 const yosay = require('yosay');
-const mkdirp = require('mkdirp');
+const fs = require('fs');
 const config = require('./config');
 
 module.exports = class extends Generator {
@@ -39,9 +39,9 @@ module.exports = class extends Generator {
       );
     }
 
-    return this.prompt(config.prompts).then(answers => {
+    return this.prompt(config.prompts).then((answers) => {
       const features = answers.features;
-      const hasFeature = feat => features && features.includes(feat);
+      const hasFeature = (feat) => features && features.includes(feat);
 
       // manually deal with the response, get back and store the results.
       // we change a bit this way of doing to automatically do this in the self.prompt() method.
@@ -49,6 +49,7 @@ module.exports = class extends Generator {
       this.includeBootstrap = hasFeature('includeBootstrap');
       this.includeModernizr = hasFeature('includeModernizr');
       this.includeAnalytics = hasFeature('includeAnalytics');
+      this.includePug = hasFeature('includePug');
       this.includeJQuery = answers.includeJQuery;
     });
   }
@@ -61,6 +62,7 @@ module.exports = class extends Generator {
       version: this.pkg.version,
       includeSass: this.includeSass,
       includeBootstrap: this.includeBootstrap,
+      includePug: this.includePug,
       testFramework: this.options['test-framework'],
       includeJQuery: this.includeJQuery,
       includeModernizr: this.includeModernizr,
@@ -80,22 +82,29 @@ module.exports = class extends Generator {
     };
 
     // Render Files
-    config.filesToRender.forEach(file => {
+    config.filesToRender.forEach((file) => {
       copyTpl(file.input, file.output, templateData);
     });
 
     // Copy Files
-    config.filesToCopy.forEach(file => {
+    config.filesToCopy.forEach((file) => {
       copy(file.input, file.output);
     });
 
     // Create extra directories
-    config.dirsToCreate.forEach(item => {
-      mkdirp(item);
+    config.dirsToCreate.forEach((item) => {
+      fs.mkdirSync(this.destinationPath(item), { recursive: true });
     });
 
     if (this.includeModernizr) {
       copy('modernizr.json', 'modernizr.json');
+    }
+
+    if (this.includePug) {
+      copyTpl('index.pug', 'app/index.pug', templateData);
+      copyTpl('layouts/default.pug', 'app/layouts/default.pug', templateData);
+    } else {
+      copyTpl('index.html', 'app/index.html', templateData);
     }
 
     let cssFile = `main.${this.includeSass ? 'scss' : 'css'}`;

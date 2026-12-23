@@ -4,7 +4,7 @@ const assert = require('yeoman-assert');
 
 describe('Modernizr feature', () => {
   describe('on', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({ features: ['includeModernizr'] })
@@ -20,12 +20,12 @@ describe('Modernizr feature', () => {
     });
 
     it('should add the correct gulp task', () => {
-      assert.fileContent('gulpfile.js', 'function modernizr');
+      assert.fileContent('gulpfile.mjs', 'function modernizr');
     });
   });
 
   describe('off', () => {
-    before(done => {
+    before((done) => {
       helpers
         .run(path.join(__dirname, '../app'))
         .withPrompts({
