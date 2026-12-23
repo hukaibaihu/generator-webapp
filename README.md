@@ -54,6 +54,8 @@ Please see our [gulpfile](app/templates/gulpfile.mjs) for up to date information
   Doesn't automatically install dependencies after scaffolding has finished.
 - `--test-framework=<framework>`
   Either `mocha` or `jasmine`. Defaults to `mocha`.
+- `--package-manager=<manager>`
+  Package manager used to install dependencies. Either `npm`, `yarn` or `pnpm`. Defaults to the first available manager, preferring `npm`.
 
 
 ## Contribute

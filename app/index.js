@@ -5,6 +5,12 @@ const yosay = require('yosay');
 const fs = require('fs');
 const config = require('./config');
 
+const packageManagers = ['npm', 'yarn', 'pnpm'];
+
+function detectDefaultPackageManager() {
+  return packageManagers.find((name) => commandExists(name)) || 'npm';
+}
+
 module.exports = class extends Generator {
   constructor(args, opts) {
     super(args, opts);
@@ -39,7 +45,19 @@ module.exports = class extends Generator {
       );
     }
 
-    return this.prompt(config.prompts).then((answers) => {
+    const prompts = config.prompts.map((prompt) => {
+      if (prompt.name !== 'packageManager') {
+        return prompt;
+      }
+
+      return {
+        ...prompt,
+        default: detectDefaultPackageManager(),
+        when: !this.options['package-manager']
+      };
+    });
+
+    return this.prompt(prompts).then((answers) => {
       const features = answers.features;
       const hasFeature = (feat) => features && features.includes(feat);
 
@@ -51,6 +69,16 @@ module.exports = class extends Generator {
       this.includeAnalytics = hasFeature('includeAnalytics');
       this.includePug = hasFeature('includePug');
       this.includeJQuery = answers.includeJQuery;
+      this.packageManager =
+        this.options['package-manager'] ||
+        answers.packageManager ||
+        detectDefaultPackageManager();
+
+      if (!packageManagers.includes(this.packageManager)) {
+        throw new Error(
+          `Unsupported package manager "${this.packageManager}". Use npm, yarn or pnpm.`
+        );
+      }
     });
   }
 
@@ -112,13 +140,20 @@ module.exports = class extends Generator {
   }
 
   install() {
-    const hasYarn = commandExists('yarn');
-    this.installDependencies({
-      npm: !hasYarn,
-      yarn: hasYarn,
-      bower: false,
-      skipMessage: this.options['skip-install-message'],
-      skipInstall: this.options['skip-install']
-    });
+    const packageManager = this.packageManager || detectDefaultPackageManager();
+    const installCommand = `${packageManager} install`;
+
+    if (!this.options['skip-install-message']) {
+      const skipInstall = this.options['skip-install'];
+      this.log(
+        `\n\nI'm all done. ${skipInstall ? 'Just run' : 'Running'} ${installCommand} ${
+          skipInstall ? '' : 'for you '
+        }to install the required dependencies.${
+          skipInstall ? '' : ' If this fails, try running the command yourself.'
+        }\n\n`
+      );
+    }
+
+    this.scheduleInstallTask(packageManager);
   }
 };

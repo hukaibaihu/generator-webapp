@@ -16,6 +16,10 @@ module.exports = {
     'skip-test-framework': {
       desc: `Skips adding the test framework`,
       type: Boolean
+    },
+    'package-manager': {
+      desc: 'Package manager to use: npm, yarn or pnpm',
+      type: String
     }
   },
   prompts: [
@@ -56,6 +60,14 @@ module.exports = {
       name: 'includeJQuery',
       message: 'Would you like to include jQuery?',
       default: true
+    },
+    {
+      type: 'list',
+      name: 'packageManager',
+      message:
+        'Which package manager would you like to use to install dependencies?',
+      choices: ['npm', 'yarn', 'pnpm'],
+      default: 'npm'
     }
   ],
   dirsToCreate: ['app/images', 'app/fonts'],

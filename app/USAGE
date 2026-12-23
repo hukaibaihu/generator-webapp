@@ -13,7 +13,7 @@ Example:
 
     This will create:
         gulpfile.mjs: Configuration for the task runner.
-        package.json: Development packages installed by npm.
+        package.json: Development packages installed by npm, yarn or pnpm.
 
         app/: Your application files.
         test/: Unit tests for your application.

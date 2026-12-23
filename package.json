@@ -1,6 +1,6 @@
 {
   "name": "@ste7en/generator-webapp",
-  "version": "5.0.0",
+  "version": "5.1.0",
   "description": "Scaffold out a front-end web app",
   "license": "BSD-2-Clause",
   "repository": "hukaibaihu/generator-webapp",
